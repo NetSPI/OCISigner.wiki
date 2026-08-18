@@ -2,9 +2,9 @@
 
 OCISigner is a Burp Suite extension that signs OCI HTTP requests using multiple authentication methods:
 
-- API Key
-- Security Token (Session)
 - Config Profile (Auto)
+- API Key
+- Session Token
 - Instance Principal
 - Resource Principal
 
@@ -25,10 +25,10 @@ Use this wiki to install the extension, configure profiles, and understand signi
 ## Start Here
 
 - [Installation and Setup](Installation-and-Setup)
-- [Auth Method - API Key](Auth-API-Key)
-- [Auth Method - Security Token](Auth-Security-Token)
 - [Auth Method - Config Profile](Auth-Config-Profile)
-- [Auth Method - Instance Principal](Auth-Instance-Principal)
+- [Auth Method - API Key](Auth-API-Key)
+- [Auth Method - Session Token](Auth-Security-Token)
+- [Auth Method - Instance Principal (+ Delegation Token)](Auth-Instance-Principal)
 - [Auth Method - Resource Principal](Auth-Resource-Principal)
 - [Feature Notes](Feature-Notes)
 - [Signature Notes and Highlights](Signature-Notes-and-Highlights)

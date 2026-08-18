@@ -2,12 +2,12 @@
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Setup and Retrieve Credentials](#setup-and-retrieve-credentials)
-- [Plug Into OCISigner](#plug-into-ocisigner)
-- [Run Test Credentials](#run-test-credentials)
-- [Sign a Request](#sign-a-request)
-- [Notes](#notes)
+- [Overview](#user-content-overview)
+- [Setup and Retrieve Credentials](#user-content-setup-and-retrieve-credentials)
+- [Plug Into OCISigner](#user-content-plug-into-ocisigner)
+- [Run Test Credentials](#user-content-run-test-credentials)
+- [Sign a Request](#user-content-sign-a-request)
+- [Notes](#user-content-notes)
 
 ## Overview
 
@@ -26,7 +26,7 @@ This page will:
 
 ## Setup and Retrieve Credentials
 
-1. Confirm your OCI config file exists and contains the profile you want to use. Review [Auth: API Key](Auth-API-Key) and [Auth: Security Token (Session)](Auth-Security-Token) for instructions on how to generate credentials that populate these profiles.
+1. Confirm your OCI config file exists and contains the profile you want to use. Review [Auth: API Key](Auth-API-Key) and [Auth: Session Token](Auth-Security-Token) for instructions on how to generate credentials that populate these profiles.
 
 Example profile shapes:
 
@@ -121,4 +121,4 @@ security_token_file=/home/<user>/.oci/sessions/BURP_SESSION/token
 
 - If the selected profile contains `security_token_file`, OCISigner uses session-token provider logic. Otherwise, OCISigner uses API-key provider logic.
 - For Test Credentials, the selected OCI config profile `region` is used first; `Region` from `Config File` is fallback.
-- If you prefer entering credentials directly, use [Auth: API Key](Auth-API-Key) or [Auth: Security Token (Session)](Auth-Security-Token).
+- If you prefer entering credentials directly, use [Auth: API Key](Auth-API-Key) or [Auth: Session Token](Auth-Security-Token).

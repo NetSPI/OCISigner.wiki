@@ -8,11 +8,11 @@ The notes below call out notable OCISigner behaviors and implementation highligh
 
 ## Table of Contents
 
-- [Timestamp Behavior](#timestamp-behavior)
-- [Standard Body-Header Signing](#standard-body-header-signing)
-- [Object Storage PUT Exceptions](#object-storage-put-exceptions)
-- [Signing Mode Notes](#signing-mode-notes)
-- [Validation Behavior](#validation-behavior)
+- [Timestamp Behavior](#user-content-timestamp-behavior)
+- [Standard Body-Header Signing](#user-content-standard-body-header-signing)
+- [Object Storage PUT Exceptions](#user-content-object-storage-put-exceptions)
+- [Signing Mode Notes](#user-content-signing-mode-notes)
+- [Validation Behavior](#user-content-validation-behavior)
 
 ## Timestamp Behavior
 

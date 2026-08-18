@@ -2,12 +2,12 @@
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Setup and Retrieve Credentials](#setup-and-retrieve-credentials)
-- [Plug Into OCISigner](#plug-into-ocisigner)
-- [Run Test Credentials](#run-test-credentials)
-- [Sign a Request](#sign-a-request)
-- [Notes](#notes)
+- [Overview](#user-content-overview)
+- [Setup and Retrieve Credentials](#user-content-setup-and-retrieve-credentials)
+- [Plug Into OCISigner](#user-content-plug-into-ocisigner)
+- [Run Test Credentials](#user-content-run-test-credentials)
+- [Sign a Request](#user-content-sign-a-request)
+- [Notes](#user-content-notes)
 
 ## Overview
 

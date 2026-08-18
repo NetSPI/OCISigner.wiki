@@ -1,17 +1,17 @@
-# Auth: Security Token (Session)
+# Auth: Session Token
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Setup and Retrieve Credentials](#setup-and-retrieve-credentials)
-- [Plug Into OCISigner](#plug-into-ocisigner)
-- [Run Test Credentials](#run-test-credentials)
-- [Sign a Request](#sign-a-request)
-- [Notes](#notes)
+- [Overview](#user-content-overview)
+- [Setup and Retrieve Credentials](#user-content-setup-and-retrieve-credentials)
+- [Plug Into OCISigner](#user-content-plug-into-ocisigner)
+- [Run Test Credentials](#user-content-run-test-credentials)
+- [Sign a Request](#user-content-sign-a-request)
+- [Notes](#user-content-notes)
 
 ## Overview
 
-Security Token (Session) auth is best for short-lived user credentials created through OCI CLI session workflows.
+Session Token auth is best for short-lived user credentials created through OCI CLI session workflows.
 
 - If you come from AWS, this is similar to temporary STS-style credentials.
 - If you come from GCP, this is similar to short-lived session credentials for a user context.
@@ -92,7 +92,7 @@ eyJraWQi...[REDACTED]...nZ48[REDACTED]
 
 ## Plug Into OCISigner
 
-1. Choose `Auth Type = Security Token (Session)`.
+1. Choose `Auth Type = Session Token`.
 2. Populate fields from your session profile.
 
 For `Session Token`, you can provide either:
@@ -105,7 +105,7 @@ Token metadata (created/expiry) is parsed when you click **Save**.
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-security-token/SESSION_TOKEN_7.png" alt="Profile with session token values" />
 </p>
-<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 5. Security Token profile with filepath for session token.</em></p>
+<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 5. Session Token profile with filepath for session token.</em></p>
 
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-security-token/SESSION_TOKEN_8.png" alt="Token field and Save action" />
@@ -115,7 +115,7 @@ Token metadata (created/expiry) is parsed when you click **Save**.
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-security-token/SESSION_TOKEN_9.png" alt="Token timestamps after save" />
 </p>
-<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 7. Security Token profile with raw token for session token. Masked feature enabled.</em></p>
+<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 7. Session Token profile with raw token for session token. Masked feature enabled.</em></p>
 
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-security-token/SESSION_TOKEN_10.png" alt="Token timestamps and signing mode" />
@@ -142,7 +142,7 @@ Token metadata (created/expiry) is parsed when you click **Save**.
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-security-token/SESSION_TOKEN_11.png" alt="Test Credentials button in profile" />
 </p>
-<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 9. Test Credentials action in the Security Token profile.</em></p>
+<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 9. Test Credentials action in the Session Token profile.</em></p>
 
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-security-token/SESSION_TOKEN_12.png" alt="Test result summary" />

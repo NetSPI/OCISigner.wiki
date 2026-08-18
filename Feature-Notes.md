@@ -2,12 +2,12 @@
 
 ## Table of Contents
 
-- [Signature Calculator](#signature-calculator)
-- [Profile Configuration Options](#profile-configuration-options)
-- [Import and Auto Profiles](#import-and-auto-profiles)
-- [Debug and Error Options](#debug-and-error-options)
-- [Manual Mode](#manual-mode)
-- [Related](#related)
+- [Signature Calculator](#user-content-signature-calculator)
+- [Profile Configuration Options](#user-content-profile-configuration-options)
+- [Import and Auto Profiles](#user-content-import-and-auto-profiles)
+- [Debug and Error Options](#user-content-debug-and-error-options)
+- [Manual Mode](#user-content-manual-mode)
+- [Related](#user-content-related)
 
 ## Signature Calculator
 

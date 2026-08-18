@@ -2,12 +2,13 @@
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Setup and Retrieve Credentials](#setup-and-retrieve-credentials)
-- [Plug Into OCISigner](#plug-into-ocisigner)
-- [Run Test Credentials](#run-test-credentials)
-- [Sign a Request](#sign-a-request)
-- [Notes](#notes)
+- [Overview](#user-content-overview)
+- [Setup and Retrieve Credentials](#user-content-setup-and-retrieve-credentials)
+- [Plug Into OCISigner](#user-content-plug-into-ocisigner)
+- [Run Test Credentials](#user-content-run-test-credentials)
+- [Sign a Request](#user-content-sign-a-request)
+- [Delegation/OBO Token (Acting on Behalf of a User)](#user-content-delegationobo-token-acting-on-behalf-of-a-user)
+- [Notes](#user-content-notes)
 
 ## Overview
 
@@ -25,6 +26,7 @@ This page will:
 - Show how to map those values into the OCISigner profile.
 - Demonstrate **Test Credentials** and **Refresh Token**.
 - Demonstrate signing a normal request.
+- Show how to act on behalf of a user with a **Delegation Token**, using OCI Cloud Shell as an example.
 
 ## Setup and Retrieve Credentials
 
@@ -90,6 +92,7 @@ Useful shortcuts:
 | Proxy federation request | Optional | routes federation requests through Burp listener |
 | Disable TLS verify (federation) | Optional | helpful when proxying federation through Burp CA |
 | Tenancy OCID | Optional | can be derived from leaf cert subject (`OU=opc-tenant:...`) |
+| Delegation Token (OBO, optional) | Optional | see [Delegation/OBO Token (Acting on Behalf of a User)](#user-content-delegationobo-token-acting-on-behalf-of-a-user) below |
 
 Federation endpoint notes:
 
@@ -168,11 +171,54 @@ Use **Refresh Token** to force a new session token before expiry.
 </p>
 <p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 11. Signed request visible in Logger.</em></p>
 
+## Delegation/OBO Token (Acting on Behalf of a User)
+
+A delegation token lets an instance principal act **on behalf of a specific user** instead of using only its own instance identity. Signing works the same as standard Instance Principal authentication, with one addition: an `opc-obo-token` header carrying the delegation token. When the **Delegation Token** field is set on an Instance Principal profile, OCISigner adds `opc-obo-token` to signed requests and includes that header in the signature.
+
+Oracle references:
+
+- [OCI SDK Authentication Methods](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdk_authentication_methods.htm) — confirms Cloud Shell is authenticated using a delegation token.
+- [InstancePrincipalsDelegationTokenSigner (Ruby SDK)](https://docs.oracle.com/en-us/iaas/tools/ruby/latest/OCI/Auth/Signers/InstancePrincipalsDelegationTokenSigner.html) — "a delegation token allows the instance to assume the privileges of the user for which the token was created."
+- [Signing (Python SDK)](https://docs.oracle.com/en-us/iaas/tools/python/latest/api/signing.html) — documents the `opc-obo-token` header added by `InstancePrincipalsDelegationTokenSigner`.
+- [Use Your Data Flow Delegation Token to Access OCI Resources](https://docs.oracle.com/en-us/iaas/Content/data-flow/tutorial/use-your-delegation-token/overview.htm) — another Oracle service (Data Flow) built on the same delegation-token pattern.
+
+**OCI Cloud Shell is itself authenticated this way** — Cloud Shell runs as an instance principal and is issued a delegation token so CLI/SDK calls run with your user's permissions rather than the underlying instance's. The steps below use Cloud Shell as a worked example.
+
+1. From a Cloud Shell session, retrieve the certificate and keys for the underlying instance just like you normally would for Instance Principal authentication (see [Setup and Retrieve Credentials](#user-content-setup-and-retrieve-credentials) above). Fill out OCISigner with the certificates, keys, and federation endpoint, leaving the `Delegation Token` field empty for now.
+
+2. The delegation token is already present on disk in `/etc/oci/delegation_token`:
+
+<p align="center" style="margin: 0.35em 0 0 0;">
+  <img src="_images/auth-instance-principal/DELEGATION_TOKEN_1.png" alt="Delegation token file on disk in Cloud Shell" />
+</p>
+<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 12. Delegation token file at /etc/oci/delegation_token in a Cloud Shell session.</em></p>
+
+3. In OCISigner, paste that value (or its file path) into the **Delegation Token (OBO, optional)** field on the Instance Principal profile.
+
+<p align="center" style="margin: 0.35em 0 0 0;">
+  <img src="_images/auth-instance-principal/DELEGATION_TOKEN_2.png" alt="Delegation Token field populated on Instance Principal profile" />
+</p>
+<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 13. Delegation Token field populated on the Instance Principal profile.</em></p>
+
+4. Click **Save**, then send a request. It signs just like standard Instance Principal authentication, but now includes `opc-obo-token` in the request headers and in the signed-header set.
+
+<p align="center" style="margin: 0.35em 0 0 0;">
+  <img src="_images/auth-instance-principal/DELEGATION_TOKEN_3.png" alt="Signed request with opc-obo-token header" />
+</p>
+<p align="center" style="margin: 0.15em 0 1em 0;"><em>Figure 14. Signed request showing the opc-obo-token header.</em></p>
+
 ## Notes
 
+Federation and session token:
+
 - Instance Principal test/refresh uses federation (`/v1/x509`) instead of the Object Storage namespace probe used by other auth methods.
-- A session token alone is not sufficient across contexts; signing also depends on the generated session private key held in memory.
-- In the UI, set the federation **host** (for example, `https://auth.us-phoenix-1.oraclecloud.com`); OCISigner appends `/v1/x509` during federation calls.
-- If Federation Endpoint is not set, OCISigner derives one from region (`https://auth.<region>.oraclecloud.com`).
-- `Proxy federation request` and `Disable TLS verify (federation)` are mainly for debugging traffic through Burp.
+- Set the federation **host** only (for example, `https://auth.us-phoenix-1.oraclecloud.com`); OCISigner appends `/v1/x509`. If Federation Endpoint is blank, OCISigner derives a host from **Region** instead.
+- `Proxy federation request` and `Disable TLS verify (federation)` are mainly for debugging federation traffic through Burp.
+- A cached session token alone is not sufficient; signing also depends on the generated session private key held in memory.
 - For actual API authorization, the instance must still be covered by dynamic-group and IAM policy rules.
+
+Delegation token:
+
+- **Delegation Token** is optional and only affects Instance Principal profiles; leave it blank for standard instance-identity signing (no delegated user).
+- A delegation token layers on top of the session token above — you still need a valid, cached `/v1/x509` federation token; the two are separate values.
+- Delegation tokens are short-lived and do not auto-refresh in OCISigner; replace the value here whenever your token source (for example, Cloud Shell) issues a new one.
