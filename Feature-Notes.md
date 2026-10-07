@@ -80,7 +80,8 @@ OCISigner supports importing OCI profiles into profile management when you do no
 
 - **Import -> Auto** checks only `~/.oci/config`.
 - **Import -> File** loads a config file from another location.
-- Imported profiles can be edited and saved like any other profile.
+- Imported profiles are created as [Config Profile (Auto)](Auth-Config-Profile), which auto-detects API-key-backed vs session-token-backed sections itself -- not as API Key profiles, even for plain API-key sections.
+- Imported profiles can be edited and saved like any other profile, including switching Auth Type afterward if you'd rather enter static credentials directly.
 
 ## Debug and Error Options
 

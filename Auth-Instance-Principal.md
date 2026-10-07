@@ -101,7 +101,7 @@ Federation endpoint notes:
 
 ## Run Test Credentials
 
-1. Click **Test Credentials** in the profile.
+1. Click **Test Credentials** in the profile. A failure shows the same inline detail and hint described under [Refresh Token](#user-content-refresh-token) below, under the status row.
 
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-instance-principal/INSTANCE_PROFILE_3.png" alt="Test Credentials action" />
@@ -131,7 +131,7 @@ How `/v1/x509` works in this workflow:
 
 ### Refresh Token
 
-Use **Refresh Token** to force a new session token before expiry.
+Use **Refresh Token** to force a new session token before expiry. The federation call runs in the background (the button reads "Refreshing…" while it's in flight), so it won't block the UI even if the endpoint is slow or unreachable. If it fails, the reason is shown inline under Federation Endpoint -- with a specific hint depending on the failure: a malformed/unreachable endpoint gets a "check the URL format" hint, while a TLS/certificate-trust failure (the common case when proxying federation through Burp without enabling "Disable TLS verify (federation)") gets a hint pointing at that setting instead. The message clears once you edit the leaf cert/key/intermediate/endpoint fields again.
 
 <p align="center" style="margin: 0.35em 0 0 0;">
   <img src="_images/auth-instance-principal/INSTANCE_PROFILE_6.png" alt="Refresh Token action" />
